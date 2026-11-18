@@ -1,4 +1,3 @@
-
 name: Testes e Empacotamento Spring Boot
 
 on:
@@ -29,7 +28,7 @@ jobs:
           cache-dependency-path: aula11devops/pom.xml
 
       - name: Executar testes e empacotar
-        run: mvn -B clean package
+        run: ./mvnw -B clean package
 
       - name: Armazenar arquivo JAR
         uses: actions/upload-artifact@v5

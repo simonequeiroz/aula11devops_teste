@@ -1,4 +1,3 @@
-
 package com.senai.aula11devops.controller;
 
 import org.springframework.web.bind.annotation.*;
@@ -29,6 +28,13 @@ public class ProdutoController {
     @PostMapping
     public ResponseEntity<Produto> adicionarProduto(
             @RequestBody Produto produto) {
+
+        // HTTP 409 - Conflict: já existe produto com esse ID
+        for (Produto existente : produtos) {
+            if (existente.getId() == produto.getId()) {
+                return ResponseEntity.status(409).build();
+            }
+        }
 
         produtos.add(produto);
 
